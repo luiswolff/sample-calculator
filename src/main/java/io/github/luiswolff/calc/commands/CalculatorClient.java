@@ -1,12 +1,7 @@
 package io.github.luiswolff.calc.commands;
 
-import io.github.luiswolff.calc.engine.Digit;
-import io.github.luiswolff.calc.engine.IntCalculator;
-import io.github.luiswolff.calc.engine.Operation;
-import io.github.luiswolff.calc.engine.SimpleCalculator;
 import java.util.function.Consumer;
 
-@SuppressWarnings("DuplicatedCode")
 public class CalculatorClient {
 
   public static CalculatorTypes CALCULATOR_TYPE = CalculatorTypes.SIMPLE_CALCULATOR;
@@ -20,105 +15,87 @@ public class CalculatorClient {
   }
 
   private void simpleCalculatorCommands() {
-    var simpleCalculator = new SimpleCalculator();
-    display.accept(simpleCalculator.getDisplay());
-    commandPanel = new CommandPanel(5, 4);
-    // Top Row
-    commandPanel.add(new ClearCommand(simpleCalculator, display));
-    commandPanel.add(new OperationCommand(Operation.DIVIDING, simpleCalculator, display));
-    commandPanel.add(new OperationCommand(Operation.MULTIPLYING, simpleCalculator, display));
-    commandPanel.add(new OperationCommand(Operation.SUBTRACTING, simpleCalculator, display));
-
-    // Upper middle row
-    commandPanel.add(new NumberCommand(Digit.SEVEN, simpleCalculator, display));
-    commandPanel.add(new NumberCommand(Digit.EIGHT, simpleCalculator, display));
-    commandPanel.add(new NumberCommand(Digit.NINE, simpleCalculator, display));
-    commandPanel.add(1, 2, new OperationCommand(Operation.ADDING, simpleCalculator, display));
-
-    // Center middle row
-    commandPanel.add(new NumberCommand(Digit.FOUR, simpleCalculator, display));
-    commandPanel.add(new NumberCommand(Digit.FIVE, simpleCalculator, display));
-    commandPanel.add(new NumberCommand(Digit.SIX, simpleCalculator, display));
-
-    // Under middle row
-    commandPanel.add(new NumberCommand(Digit.ONE, simpleCalculator, display));
-    commandPanel.add(new NumberCommand(Digit.TWO, simpleCalculator, display));
-    commandPanel.add(new NumberCommand(Digit.THREE, simpleCalculator, display));
-    commandPanel.add(1, 2, new EqualsCommand(simpleCalculator, display));
-
-    // Bottom row
-    commandPanel.add(2, 1, new NumberCommand(Digit.ZERO, simpleCalculator, display));
-    commandPanel.add(new DecimalPointCommand(simpleCalculator, display));
+    commandPanel = CommandPanelBuilder.decimalCalculatorPanel(display).dimension(5)
+        // Top Row
+        .clear()
+        .divide()
+        .multiply()
+        .subtract()
+        // Upper middle row
+        .seven()
+        .eight()
+        .nine()
+        .addition().span(1, 2)
+        // Center middle row
+        .four()
+        .five()
+        .six()
+        // Under middle row
+        .one()
+        .two()
+        .three()
+        .equals().span(1, 2)
+        // Bottom row
+        .zero().span(2, 1)
+        .decimalPoint()
+        .build();
   }
 
   private void octalCalculatorCommands() {
-    var octalCalculator = new IntCalculator(8);
-    display.accept(octalCalculator.getDisplay());
-    commandPanel = new CommandPanel(5, 4);
-    // Top Row
-    commandPanel.add(new ClearCommand(octalCalculator, display));
-    commandPanel.add(new OperationCommand(Operation.DIVIDING, octalCalculator, display));
-    commandPanel.add(new OperationCommand(Operation.MULTIPLYING, octalCalculator, display));
-    commandPanel.add(new OperationCommand(Operation.SUBTRACTING, octalCalculator, display));
-
-    // Upper middle row
-    commandPanel.add(3, 1, new NumberCommand(Digit.SEVEN, octalCalculator, display));
-    commandPanel.add(1, 2, new OperationCommand(Operation.ADDING, octalCalculator, display));
-
-    // Center middle row
-    commandPanel.add(new NumberCommand(Digit.FOUR, octalCalculator, display));
-    commandPanel.add(new NumberCommand(Digit.FIVE, octalCalculator, display));
-    commandPanel.add(new NumberCommand(Digit.SIX, octalCalculator, display));
-
-    // Under middle row
-    commandPanel.add(new NumberCommand(Digit.ONE, octalCalculator, display));
-    commandPanel.add(new NumberCommand(Digit.TWO, octalCalculator, display));
-    commandPanel.add(new NumberCommand(Digit.THREE, octalCalculator, display));
-    commandPanel.add(1, 2, new EqualsCommand(octalCalculator, display));
-
-    // Bottom row
-    commandPanel.add(3, 1, new NumberCommand(Digit.ZERO, octalCalculator, display));
+    commandPanel = CommandPanelBuilder.intCalculatorPanel(8, display).dimension(5)
+        .clear()
+        .divide()
+        .multiply()
+        .subtract()
+        // Top Row
+        .seven().span(3,1)
+        .addition().span(1,2)
+        // Upper middle row
+        .four()
+        .five()
+        .six()
+        // Under middle row
+        .one()
+        .two()
+        .three()
+        .equals().span(1, 2)
+        // Bottom row
+        .zero().span(3, 1)
+        .build();
   }
 
   private void hexadecimalCalculatorCommands() {
-    var hexadecimalCalculator = new IntCalculator(16);
-    display.accept(hexadecimalCalculator.getDisplay());
-    commandPanel = new CommandPanel(7, 4);
-    // Top Row
-    commandPanel.add(new ClearCommand(hexadecimalCalculator, display));
-    commandPanel.add(new OperationCommand(Operation.DIVIDING, hexadecimalCalculator, display));
-    commandPanel.add(2, 1, new OperationCommand(Operation.MULTIPLYING, hexadecimalCalculator, display));
-
-    // Upper middle row
-    commandPanel.add(new NumberCommand(Digit.D, hexadecimalCalculator, display));
-    commandPanel.add(new NumberCommand(Digit.E, hexadecimalCalculator, display));
-    commandPanel.add(new NumberCommand(Digit.F, hexadecimalCalculator, display));
-    commandPanel.add(1, 2, new OperationCommand(Operation.SUBTRACTING, hexadecimalCalculator, display));
-
-    // Upper middle row
-    commandPanel.add(new NumberCommand(Digit.A, hexadecimalCalculator, display));
-    commandPanel.add(new NumberCommand(Digit.B, hexadecimalCalculator, display));
-    commandPanel.add(new NumberCommand(Digit.C, hexadecimalCalculator, display));
-
-    // Upper middle row
-    commandPanel.add(new NumberCommand(Digit.SEVEN, hexadecimalCalculator, display));
-    commandPanel.add(new NumberCommand(Digit.EIGHT, hexadecimalCalculator, display));
-    commandPanel.add(new NumberCommand(Digit.NINE, hexadecimalCalculator, display));
-    commandPanel.add(1, 2, new OperationCommand(Operation.ADDING, hexadecimalCalculator, display));
-
-    // Center middle row
-    commandPanel.add(new NumberCommand(Digit.FOUR, hexadecimalCalculator, display));
-    commandPanel.add(new NumberCommand(Digit.FIVE, hexadecimalCalculator, display));
-    commandPanel.add(new NumberCommand(Digit.SIX, hexadecimalCalculator, display));
-
-    // Under middle row
-    commandPanel.add(new NumberCommand(Digit.ONE, hexadecimalCalculator, display));
-    commandPanel.add(new NumberCommand(Digit.TWO, hexadecimalCalculator, display));
-    commandPanel.add(new NumberCommand(Digit.THREE, hexadecimalCalculator, display));
-    commandPanel.add(1, 2, new EqualsCommand(hexadecimalCalculator, display));
-
-    // Bottom row
-    commandPanel.add(3, 1, new NumberCommand(Digit.ZERO, hexadecimalCalculator, display));
+    commandPanel = CommandPanelBuilder.intCalculatorPanel(16, display).dimension(7)
+        // Top Row
+        .clear()
+        .divide()
+        .multiply().span(2,1)
+        // Top upper middle row
+        .d()
+        .e()
+        .f()
+        .subtract().span(1, 2)
+        // Bottom upper middle row
+        .a()
+        .b()
+        .c()
+        // Middle row
+        .seven()
+        .eight()
+        .nine()
+        .addition().span(1,2)
+        // Top lower middle row
+        .four()
+        .five()
+        .six()
+        // Bottom lower middle row
+        .one()
+        .two()
+        .three()
+        .equals().span(1, 2)
+        // Bottom row
+        .zero().span(3,1)
+        .build();
   }
 
   public CommandPanel getCommandPanel() {
