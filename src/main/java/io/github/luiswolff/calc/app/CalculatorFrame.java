@@ -1,18 +1,19 @@
 package io.github.luiswolff.calc.app;
 
+import io.github.luiswolff.calc.commands.CalculatorClientTypes;
 import java.awt.BorderLayout;
 import java.awt.Container;
 import javax.swing.JFrame;
 
 public class CalculatorFrame extends JFrame {
 
-  private final DisplayPane displayPane = new DisplayPane();
-  private final NumberFieldPanel numberFieldPanel = new NumberFieldPanel(this);
+  public CalculatorFrame(CalculatorClientTypes calculatorClientTypes) {
+    var calculatorClient = calculatorClientTypes.create();
+    DisplayPane displayPane = new DisplayPane();
+    NumberFieldPanel numberFieldPanel = new NumberFieldPanel(this);
+    numberFieldPanel.changeCommandPanel(calculatorClient.commandPanel(displayPane::updateText));
 
-  public CalculatorFrame() {
-    new CalculationController(this);
-
-    setJMenuBar(new CalculatorMenuBar(this));
+    setJMenuBar(new CalculatorMenuBar(this, calculatorClientTypes));
     Container contentPane = getContentPane();
     contentPane.add(displayPane, BorderLayout.NORTH);
     contentPane.add(numberFieldPanel, BorderLayout.CENTER);
@@ -20,13 +21,4 @@ public class CalculatorFrame extends JFrame {
     setDefaultCloseOperation(DISPOSE_ON_CLOSE);
     setResizable(false);
   }
-
-  DisplayPane getDisplayPane() {
-    return displayPane;
-  }
-
-  NumberFieldPanel getNumberFieldPanel() {
-    return numberFieldPanel;
-  }
-
 }

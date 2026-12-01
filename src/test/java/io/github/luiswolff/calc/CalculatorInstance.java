@@ -1,6 +1,7 @@
 package io.github.luiswolff.calc;
 
 import io.github.luiswolff.calc.app.CalculatorFrame;
+import io.github.luiswolff.calc.commands.CalculatorClientTypes;
 import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dimension;
@@ -17,7 +18,7 @@ class CalculatorInstance {
   private final Map<String, Component> componentByNameIndex;
 
   CalculatorInstance() {
-    underTest = new CalculatorFrame();
+    underTest = new CalculatorFrame(CalculatorClientTypes.DECIMAL_CALCULATOR);
     invokeAndWait(() -> underTest.setVisible(true));
     componentByNameIndex = indexComponents(underTest);
   }
