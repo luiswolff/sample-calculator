@@ -11,12 +11,18 @@ enum ExpectedUiComponents {
   BUTTON_SEVEN("button-7"),
   BUTTON_EIGHT("button-8"),
   BUTTON_NINE("button-9"),
+  BUTTON_A("button-A"),
+  BUTTON_B("button-B"),
+  BUTTON_C("button-C"), // TODO name conflict with BUTTON_CLEAR
+  BUTTON_D("button-D"),
+  BUTTON_E("button-E"),
+  BUTTON_F("button-F"),
   BUTTON_PLUS("button-+"),
   BUTTON_MINUS("button--"),
   BUTTON_MULTIPLY("button-*"),
   BUTTON_DEVIATE("button-/"),
   BUTTON_EQUALS("button-="),
-  BUTTON_CLEAR("button-C"),
+  BUTTON_CLEAR("button-C"), // TODO name conflict with BUTTON_C
   BUTTON_DOT("button-."),
   DISPLAY("display"),
   ;

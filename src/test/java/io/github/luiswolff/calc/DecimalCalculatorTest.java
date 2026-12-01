@@ -1,24 +1,12 @@
 package io.github.luiswolff.calc;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
+import io.github.luiswolff.calc.commands.CalculatorClientTypes;
 import org.junit.jupiter.api.Test;
 
-class SampleCalculatorTest {
+class DecimalCalculatorTest extends AbstractCalculatorTest {
 
-  private CalculatorInstance calculatorInstance;
-  private DummyUser dummyUser;
-
-  @BeforeEach
-  void setUp() {
-    calculatorInstance = new CalculatorInstance();
-    dummyUser = new DummyUser();
-  }
-
-  @AfterEach
-  void tearDown() {
-    calculatorInstance.close();
+  DecimalCalculatorTest() {
+    super(CalculatorClientTypes.DECIMAL_CALCULATOR);
   }
 
   @Test
@@ -290,14 +278,5 @@ class SampleCalculatorTest {
     expectDisplayShowsText("0.1");
     clickOnComponent(ExpectedUiComponents.BUTTON_EQUALS);
     expectDisplayShowsText("0.9");
-  }
-
-
-  private void clickOnComponent(ExpectedUiComponents uiComponent) {
-    dummyUser.clickAt(calculatorInstance.posOf(uiComponent));
-  }
-
-  private void expectDisplayShowsText(String text) {
-    Assertions.assertEquals(text, calculatorInstance.displayText());
   }
 }

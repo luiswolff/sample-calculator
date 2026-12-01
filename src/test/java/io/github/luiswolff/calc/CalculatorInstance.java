@@ -17,8 +17,8 @@ class CalculatorInstance {
   private final CalculatorFrame underTest;
   private final Map<String, Component> componentByNameIndex;
 
-  CalculatorInstance() {
-    underTest = new CalculatorFrame(CalculatorClientTypes.DECIMAL_CALCULATOR);
+  CalculatorInstance(CalculatorClientTypes clientType) {
+    underTest = new CalculatorFrame(clientType);
     invokeAndWait(() -> underTest.setVisible(true));
     componentByNameIndex = indexComponents(underTest);
   }
