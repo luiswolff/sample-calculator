@@ -25,21 +25,21 @@ class NumberFieldPanel extends JPanel {
   void changeCommandPanel(CommandPanel commandPanel) {
     calculatorFrame.setSize(commandPanel.getColumns() * 47, commandPanel.getRows() * 37 + 20);
 
-    for (var action : commandPanel.getCommandPanelCells()) {
-      gbc.gridx = action.gridx();
-      gbc.gridy = action.gridy();
+    for (var panelCell : commandPanel.getCommandPanelCells()) {
+      gbc.gridx = panelCell.gridx();
+      gbc.gridy = panelCell.gridy();
       gbc.fill = GridBagConstraints.BOTH;
       gbc.anchor = GridBagConstraints.EAST;
-      gbc.gridheight = action.height();
-      gbc.gridwidth = action.width();
+      gbc.gridheight = panelCell.height();
+      gbc.gridwidth = panelCell.width();
 
-      add(new NumberButton(action.command()), gbc);
+      add(new CommandButton(panelCell.command()), gbc);
     }
   }
 
-  private static class NumberButton extends JButton {
+  private static class CommandButton extends JButton {
 
-    NumberButton(CalculationCommand action) {
+    CommandButton(CalculationCommand action) {
       super(new AbstractAction(action.appearance()) {
         @Override
         public void actionPerformed(ActionEvent e) {
